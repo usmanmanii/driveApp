@@ -42,7 +42,7 @@ export function inspect(path, content) {
   }
 
   const text = content.toString("utf8");
-  if (/(^|\/)package\.json$/.test(path) && /\bnode\s+(\.\/)?init\b/.test(text)) {
+  if (/(^|\/)package\.json$/.test(path) && /\bnode\s+(\.\/)?init(?=$|[\s"'&;|])/.test(text)) {
     problems.push("npm script runs `node init`");
   }
   if (/(^|\/)\.vscode\/tasks\.json$/.test(path) && text.includes("folderOpen")) {
